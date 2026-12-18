@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mock Test App — Exam Practice</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #263349;
+      --primary: #6366f1;
+      --primary-hover: #818cf8;
+      --primary-soft: rgba(99, 102, 241, 0.16);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 80px;
+    }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Top App Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 6px 10px;
+    }
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Cards & Layout */
+    .section { margin-top: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #4338ca, #6d28d9);
+      color: #fff;
+      border: none;
+    }
+    .hero-card p { color: rgba(255, 255, 255, 0.88); font-size: 0.9rem; margin-top: 4px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-pill .val { font-size: 1.15rem; font-weight: 800; display: block; }
+    .stat-pill .lbl { font-size: 0.72rem; opacity: 0.9; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-warning { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 10px; }
+    .btn-block { width: 100%; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+
+    /* Test List Card */
+    .test-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .test-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Quiz Header & Options */
+    .quiz-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .timer-pill {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .timer-pill.low { background: var(--danger-soft); color: var(--danger); }
+
+    .progress-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 10px 0 16px;
+      line-height: 1.6;
+    }
+
+    .option-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      color: var(--text);
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover { border-color: var(--primary); }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .option-btn.opt-e {
+      border-style: dashed;
+    }
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .quiz-footer {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .quiz-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Palette Grid */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .pal-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pal-btn.ans { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .pal-btn.mark { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+    .pal-btn.curr { box-shadow: 0 0 0 3px var(--primary-soft); border-color: var(--primary); }
+
+    /* Result & Tabs */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .score-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      text-align: center;
+    }
+    .score-box .num { font-size: 1.35rem; font-weight: 800; display: block; }
+    .score-box .lbl { font-size: 0.78rem; color: var(--muted); }
+
+    .tab-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 9px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .review-card {
+      border-left: 4px solid var(--border);
+    }
+    .review-card.wrong { border-left-color: var(--danger); }
+    .review-card.right { border-left-color: var(--success); }
+    .review-card.skipped { border-left-color: var(--warning); }
+    .explain-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+    .textarea { min-height: 74px; resize: vertical; }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <span>Mock Test App</span>
+      </div>
+      <button type="button" class="icon-btn" id="themeToggleBtn">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="section">
+      <div class="card hero-card">
+        <h1 style="font-size:1.3rem;font-weight:800;">Exam Mock Test Practice</h1>
+        <p>5-Option Pattern (A–E) • +2 Sahi • −0.66 Negative Marking • Offline Ready</p>
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="val" id="statAttempts">0</span>
+            <span class="lbl">Attempts</span>
+          </div>
+          <div class="stat-pill">
+            <span class="val" id="statBest">0%</span>
+            <span class="lbl">Best Score</span>
+          </div>
+          <div class="stat-pill">
+            <span class="val" id="statTotalQ">10</span>
+            <span class="lbl">Total Qs</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="testListContainer"></div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="section hidden">
+      <div class="card">
+        <div class="quiz-bar">
+          <span class="badge" id="quizSubject">Rajasthan GK</span>
+          <span class="timer-pill" id="quizTimer">10:00</span>
+          <button type="button" class="btn btn-outline btn-sm" id="openPaletteBtn">Palette</button>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+        </div>
+
+        <div class="row-between">
+          <span class="muted" id="quizCounter">Question 1 of 10</span>
+          <span class="badge badge-amber hidden" id="markedBadge">Marked for Review</span>
+        </div>
+
+        <div class="question-text" id="quizQuestionText"></div>
+        <div class="option-list" id="quizOptions"></div>
+
+        <div class="quiz-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="clearOptBtn">Clear</button>
+          <button type="button" class="btn btn-warning btn-sm" id="markReviewBtn">Mark Review</button>
+        </div>
+
+        <div class="quiz-nav-row">
+          <button type="button" class="btn btn-outline" id="prevQBtn">Previous</button>
+          <button type="button" class="btn btn-primary" id="nextQBtn">Next</button>
+        </div>
+
+        <button type="button" class="btn btn-success btn-block" id="submitTestBtn" style="margin-top:10px;">Submit Test</button>
+      </div>
+    </section>
+
+    <!-- RESULT VIEW -->
+    <section id="view-result" class="section hidden">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 style="font-size:1.2rem;font-weight:800;">Test Result & Analysis</h2>
+            <p class="muted" id="resTestTitle">Mock Test #1</p>
+          </div>
+          <span class="badge badge-green" id="resPercentBadge">0%</span>
+        </div>
+
+        <div class="score-grid">
+          <div class="score-box">
+            <span class="num" style="color:var(--primary);" id="resScore">0 / 20</span>
+            <span class="lbl">Final Score</span>
+          </div>
+          <div class="score-box">
+            <span class="num" style="color:var(--success);" id="resRight">0</span>
+            <span class="lbl">Sahi (+2 each)</span>
+          </div>
+          <div class="score-box">
+            <span class="num" style="color:var(--danger);" id="resWrong">0</span>
+            <span class="lbl">Galat / Blank (−0.66)</span>
+          </div>
+          <div class="score-box">
+            <span class="num" style="color:var(--warning);" id="resSkipped">0</span>
+            <span class="lbl">Option E (0 Marks)</span>
+          </div>
+        </div>
+
+        <div class="test-actions">
+          <button type="button" class="btn btn-primary" id="reattemptBtn" style="flex:1;">Re-attempt Test</button>
+          <button type="button" class="btn btn-outline" id="resultHomeBtn" style="flex:1;">Home</button>
+        </div>
+      </div>
+
+      <div class="tab-row">
+        <button type="button" class="tab-btn active" id="tabWrongBtn">Galat (0)</button>
+        <button type="button" class="tab-btn" id="tabRightBtn">Sahi (0)</button>
+        <button type="button" class="tab-btn" id="tabSkipBtn">Option E (0)</button>
+      </div>
+
+      <div id="analysisList"></div>
+    </section>
+
+    <!-- CREATE / ADD QUESTION VIEW -->
+    <section id="view-create" class="section hidden">
+      <div class="card">
+        <h2 style="font-size:1.15rem;font-weight:800;margin-bottom:4px;">Apna Question Add Karein</h2>
+        <p class="muted" style="margin-bottom:14px;">Naya question add karein — yeh aapke device me save ho jayega.</p>
+
+        <form id="addQuestionForm">
+          <div class="form-group">
+            <label for="qSubject">Subject / Topic</label>
+            <input type="text" id="qSubject" class="input" placeholder="e.g. Rajasthan GK, Maths, Polity" required />
+          </div>
+          <div class="form-group">
+            <label for="qText">Question</label>
+            <textarea id="qText" class="textarea" placeholder="Yahan prashn likhein..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="optA">Option A</label>
+            <input type="text" id="optA" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="optB">Option B</label>
+            <input type="text" id="optB" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="optC">Option C</label>
+            <input type="text" id="optC" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="optD">Option D</label>
+            <input type="text" id="optD" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="qCorrect">Sahi Uttar (Correct Option)</label>
+            <select id="qCorrect" class="select">
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="qExplain">Explanation (Vyakhya)</label>
+            <textarea id="qExplain" class="textarea" placeholder="Sahi uttar ka karan likhein..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Save Question to Custom Test</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- HISTORY VIEW -->
+    <section id="view-history" class="section hidden">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 style="font-size:1.15rem;font-weight:800;">Recent Attempts</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="clearHistoryBtn">Clear All</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-btn active" id="navHomeBtn">
+        <span>Tests</span>
+      </button>
+      <button type="button" class="nav-btn" id="navCreateBtn">
+        <span>Add Qs</span>
+      </button>
+      <button type="button" class="nav-btn" id="navHistoryBtn">
+        <span>History</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Palette Modal -->
+  <div class="modal-backdrop" id="paletteModal">
+    <div class="modal-box">
+      <div class="row-between">
+        <h3 style="font-size:1.05rem;font-weight:800;">Question Palette</h3>
+        <button type="button" class="icon-btn" id="closePaletteBtn">Close</button>
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+      <p class="muted">Green = Answered • Amber = Marked • Gray = Unanswered</p>
+    </div>
+  </div>
+
+  <!-- Submit Confirm Modal -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="modal-box">
+      <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:8px;">Test Submit Karein?</h3>
+      <p class="muted" id="submitSummaryText" style="margin-bottom:16px;"></p>
+      <div class="test-actions">
+        <button type="button" class="btn btn-outline" id="cancelSubmitBtn" style="flex:1;">Cancel</button>
+        <button type="button" class="btn btn-success" id="confirmSubmitBtn" style="flex:1;">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    const STORAGE_KEY = "mock_test_app_v1";
+
+    const DEFAULT_QUESTIONS = [
+      {
+        id: "q1",
+        subject: "Rajasthan Geography",
+        text: "राजस्थान का क्षेत्रफल की दृष्टि से भारत में कौन-सा स्थान है?",
+        options: ["दूसरा", "पहला", "तीसरा", "चौथा", "अनुत्तरित प्रश्न"],
+        correct: 1,
+        explanation: "राजस्थान का क्षेत्रफल 3,42,239 वर्ग किमी है। 1 नवंबर 2000 को मध्य प्रदेश से छत्तीसगढ़ अलग होने के बाद राजस्थान भारत का सबसे बड़ा राज्य बना।"
+      },
+      {
+        id: "q2",
+        subject: "Rajasthan GK",
+        text: "राजस्थान का 'राज्य पक्षी' (State Bird) कौन-सा है?",
+        options: ["मोर", "गोडावण (Great Indian Bustard)", "सारस", "कुरजां", "अनुत्तरित प्रश्न"],
+        correct: 1,
+        explanation: "गोडावण (Great Indian Bustard) को वर्ष 1981 में राजस्थान का राज्य पक्षी घोषित किया गया था।"
+      },
+      {
+        id: "q3",
+        subject: "Rajasthan History",
+        text: "'हवा महल' (जयपुर) का निर्माण 1799 ई. में किस शासक ने करवाया था?",
+        options: ["सवाई जयसिंह द्वितीय", "सवाई ईश्वरी सिंह", "सवाई प्रताप सिंह", "सवाई रामसिंह द्वितीय", "अनुत्तरित प्रश्न"],
+        correct: 2,
+        explanation: "हवा महल का निर्माण 1799 ई. में सवाई प्रताप सिंह ने करवाया था। इसके वास्तुकार लालचंद उस्ता थे और इसमें 953 झरोखे हैं।"
+      },
+      {
+        id: "q4",
+        subject: "Rajasthan Geography",
+        text: "अरावली पर्वतमाला की सबसे ऊँची चोटी 'गुरु शिखर' की ऊँचाई कितनी है?",
+        options: ["1597 मीटर", "1722 मीटर", "1442 मीटर", "1380 मीटर", "अनुत्तरित प्रश्न"],
+        correct: 1,
+        explanation: "गुरु शिखर सिरोही जिले के माउंट आबू में स्थित है और इसकी ऊँचाई 1722 मीटर है।"
+      },
+      {
+        id: "q5",
+        subject: "Rajasthan History",
+        text: "हल्दीघाटी का प्रसिद्ध युद्ध कब लड़ा गया था?",
+        options: ["18 जून 1576", "15 जून 1572", "21 अप्रैल 1526", "17 मार्च 1527", "अनुत्तरित प्रश्न"],
+        correct: 0,
+        explanation: "हल्दीघाटी का युद्ध 18 जून 1576 को मेवाड़ के महाराणा प्रताप और अकबर के सेनापति मानसिंह प्रथम के बीच लड़ा गया था।"
+      },
+      {
+        id: "q6",
+        subject: "Indian Polity",
+        text: "भारतीय संविधान के किस अनुच्छेद के अंतर्गत 'अस्पृश्यता का अंत' (Abolition of Untouchability) किया गया है?",
+        options: ["अनुच्छेद 14", "अनुच्छेद 15", "अनुच्छेद 17", "अनुच्छेद 19", "अनुत्तरित प्रश्न"],
+        correct: 2,
+        explanation: "भारतीय संविधान के भाग-3 (मौलिक अधिकार) के अनुच्छेद 17 के तहत अस्पृश्यता का अंत किया गया है।"
+      },
+      {
+        id: "q7",
+        subject: "Rajasthan Geography",
+        text: "राजस्थान की कौन-सी झील भारत की सबसे बड़ी अंतःस्थलीय खारे पानी की झील है?",
+        options: ["डीडवाना झील", "पंचपदरा झील", "सांभर झील", "लूणकरणसर झील", "अनुत्तरित प्रश्न"],
+        correct: 2,
+        explanation: "सांभर झील भारत की सबसे बड़ी अंतःस्थलीय खारे पानी की झील है, जहाँ से देश के कुल नमक उत्पादन का बड़ा हिस्सा प्राप्त होता है।"
+      },
+      {
+        id: "q8",
+        subject: "Computer",
+        text: "कंप्यूटर में 'CPU' का पूर्ण रूप (Full Form) क्या है?",
+        options: ["Central Program Unit", "Central Processing Unit", "Control Processing Unit", "Common Processing Unit", "अनुत्तरित प्रश्न"],
+        correct: 1,
+        explanation: "CPU का पूरा नाम Central Processing Unit है। इसे कंप्यूटर का मस्तिष्क (Brain of Computer) कहा जाता है।"
+      },
+      {
+        id: "q9",
+        subject: "Maths",
+        text: "यदि किसी वस्तु को ₹400 में खरीदकर ₹500 में बेचा जाए, तो लाभ प्रतिशत कितना होगा?",
+        options: ["20%", "25%", "15%", "30%", "अनुत्तरित प्रश्न"],
+        correct: 1,
+        explanation: "लाभ = 500 − 400 = ₹100। लाभ% = (100 ÷ 400) × 100 = 25%।"
+      },
+      {
+        id: "q10",
+        subject: "Rajasthan Geography",
+        text: "राजस्थान में 'केवलादेव राष्ट्रीय उद्यान' (घना पक्षी विहार) किस जिले में स्थित है?",
+        options: ["अलवर", "सवाई माधोपुर", "भरतपुर", "कोटा", "अनुत्तरित प्रश्न"],
+        correct: 2,
+        explanation: "केवलादेव राष्ट्रीय उद्यान भरतपुर जिले में स्थित है। इसे वर्ष 1985 में यूनेस्को (UNESCO) विश्व धरोहर स्थल में शामिल किया गया।"
+      }
+    ];
+
+    let appData = {
+      dark: false,
+      customQuestions: [],
+      history: []
+    };
+
+    let activeQuiz = {
+      testId: "default",
+      title: "",
+      questions: [],
+      answers: {},
+      marked: {},
+      currentIdx: 0,
+      secondsLeft: 600,
+      timerId: null
+    };
+
+    let lastResult = null;
+    let activeAnalysisTab = "wrong";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appData = {
+            dark: Boolean(parsed.dark),
+            customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : [],
+            history: Array.isArray(parsed.history) ? parsed.history : []
+          };
+        }
+      } catch (e) {
+        // Fallback to in-memory state
+      }
+      applyTheme();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", appData.dark);
+      document.getElementById("themeToggleBtn").textContent = appData.dark ? "Light Mode" : "Dark Mode";
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function switchView(viewName) {
+      ["home", "quiz", "result", "create", "history"].forEach(v => {
+        document.getElementById("view-" + v).classList.toggle("hidden", v !== viewName);
+      });
+      const showNav = viewName !== "quiz";
+      document.getElementById("bottomNav").classList.toggle("hidden", !showNav);
+
+      document.getElementById("navHomeBtn").classList.toggle("active", viewName === "home" || viewName === "result");
+      document.getElementById("navCreateBtn").classList.toggle("active", viewName === "create");
+      document.getElementById("navHistoryBtn").classList.toggle("active", viewName === "history");
+
+      if (viewName === "home") renderHome();
+      if (viewName === "history") renderHistory();
+    }
+
+    function renderHome() {
+      const totalAttempts = appData.history.length;
+      const bestPct = totalAttempts
+        ? Math.max(...appData.history.map(h => h.percent))
+        : 0;
+      const totalQs = DEFAULT_QUESTIONS.length + appData.customQuestions.length;
+
+      document.getElementById("statAttempts").textContent = String(totalAttempts);
+      document.getElementById("statBest").textContent = bestPct + "%";
+      document.getElementById("statTotalQ").textContent = String(totalQs);
+
+      const tests = [
+        {
+          id: "default",
+          title: "Rajasthan GK & General Mock Test #1",
+          desc: "Rajasthan GK, History, Polity, Computer & Maths • Official 5-Option Pattern",
+          questions: DEFAULT_QUESTIONS,
+          minutes: 10
+        }
+      ];
+
+      if (appData.customQuestions.length > 0) {
+        tests.push({
+          id: "custom",
+          title: "My Custom Practice Test",
+          desc: "Aapke dwara add kiye gaye custom questions",
+          questions: appData.customQuestions,
+          minutes: Math.max(5, appData.customQuestions.length)
+        });
+      }
+
+      const container = document.getElementById("testListContainer");
+      container.innerHTML = "";
+      tests.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="row-between">
+            <h2 style="font-size:1.05rem;font-weight:800;">${t.title}</h2>
+            <span class="badge">${t.questions.length} Qs</span>
+          </div>
+          <p class="muted" style="margin-top:4px;">${t.desc}</p>
+          <div class="test-meta">
+            <span>Time: ${t.minutes} Min</span>
+            <span>•</span>
+            <span>Max Marks: ${t.questions.length * 2}</span>
+            <span>•</span>
+            <span>Negative: −0.66</span>
+          </div>
+          <div class="test-actions">
+            <button type="button" class="btn btn-primary btn-block" data-start="${t.id}">Start Mock Test</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll("[data-start]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-start");
+          const chosen = tests.find(x => x.id === id);
+          if (chosen) startQuiz(chosen);
+        });
+      });
+    }
+
+    function startQuiz(testObj) {
+      if (activeQuiz.timerId) clearInterval(activeQuiz.timerId);
+      activeQuiz = {
+        testId: testObj.id,
+        title: testObj.title,
+        questions: testObj.questions,
+        answers: {},
+        marked: {},
+        currentIdx: 0,
+        secondsLeft: testObj.minutes * 60,
+        timerId: null
+      };
+      switchView("quiz");
+      renderQuestion();
+      updateTimerDisplay();
+      activeQuiz.timerId = setInterval(() => {
+        activeQuiz.secondsLeft -= 1;
+        updateTimerDisplay();
+        if (activeQuiz.secondsLeft <= 0) {
+          clearInterval(activeQuiz.timerId);
+          activeQuiz.timerId = null;
+          finishQuiz();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(Math.max(0, activeQuiz.secondsLeft) / 60);
+      const s = Math.max(0, activeQuiz.secondsLeft) % 60;
+      const el = document.getElementById("quizTimer");
+      el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      el.classList.toggle("low", activeQuiz.secondsLeft <= 60);
+    }
+
+    function renderQuestion() {
+      const q = activeQuiz.questions[activeQuiz.currentIdx];
+      const total = activeQuiz.questions.length;
+      document.getElementById("quizSubject").textContent = q.subject || "General";
+      document.getElementById("quizCounter").textContent = `Question ${activeQuiz.currentIdx + 1} of ${total}`;
+      document.getElementById("quizProgressFill").style.width = `${((activeQuiz.currentIdx + 1) / total) * 100}%`;
+      document.getElementById("quizQuestionText").textContent = `${activeQuiz.currentIdx + 1}. ${q.text}`;
+
+      const isMarked = Boolean(activeQuiz.marked[activeQuiz.currentIdx]);
+      document.getElementById("markedBadge").classList.toggle("hidden", !isMarked);
+      document.getElementById("markReviewBtn").textContent = isMarked ? "Unmark Review" : "Mark Review";
+
+      const optsContainer = document.getElementById("quizOptions");
+      optsContainer.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+      const selectedIdx = activeQuiz.answers[activeQuiz.currentIdx];
+
+      q.options.forEach((optText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (i === 4 ? " opt-e" : "") + (selectedIdx === i ? " selected" : "");
+        btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => {
+          activeQuiz.answers[activeQuiz.currentIdx] = i;
+          renderQuestion();
+        });
+        optsContainer.appendChild(btn);
+      });
+
+      document.getElementById("prevQBtn").disabled = activeQuiz.currentIdx === 0;
+      document.getElementById("nextQBtn").textContent = activeQuiz.currentIdx === total - 1 ? "Review & Submit" : "Next";
+    }
+
+    function openPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = "";
+      activeQuiz.questions.forEach((_, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "pal-btn";
+        if (activeQuiz.answers[idx] !== undefined) b.classList.add("ans");
+        if (activeQuiz.marked[idx]) b.classList.add("mark");
+        if (idx === activeQuiz.currentIdx) b.classList.add("curr");
+        b.textContent = String(idx + 1);
+        b.addEventListener("click", () => {
+          activeQuiz.currentIdx = idx;
+          renderQuestion();
+          document.getElementById("paletteModal").classList.remove("open");
+        });
+        grid.appendChild(b);
+      });
+      document.getElementById("paletteModal").classList.add("open");
+    }
+
+    function openSubmitConfirm() {
+      const total = activeQuiz.questions.length;
+      let answeredAD = 0;
+      let selectedE = 0;
+      let blank = 0;
+      for (let i = 0; i < total; i++) {
+        const a = activeQuiz.answers[i];
+        if (a === undefined) blank++;
+        else if (a === 4) selectedE++;
+        else answeredAD++;
+      }
+      document.getElementById("submitSummaryText").textContent =
+        `Total: ${total} • Attempted (A–D): ${answeredAD} • Option E (Safe Skip): ${selectedE} • Blank: ${blank} (Blank par −0.66 katega).`;
+      document.getElementById("submitModal").classList.add("open");
+    }
+
+    function finishQuiz() {
+      if (activeQuiz.timerId) {
+        clearInterval(activeQuiz.timerId);
+        activeQuiz.timerId = null;
+      }
+      document.getElementById("submitModal").classList.remove("open");
+
+      let right = 0;
+      let wrong = 0;
+      let skippedE = 0;
+      const items = activeQuiz.questions.map((q, idx) => {
+        const userAns = activeQuiz.answers[idx];
+        let status = "wrong";
+        if (userAns === q.correct) {
+          status = "right";
+          right++;
+        } else if (userAns === 4) {
+          status = "skipped";
+          skippedE++;
+        } else {
+          status = "wrong";
+          wrong++;
+        }
+        return { q, idx, userAns, status };
+      });
+
+      const maxMarks = activeQuiz.questions.length * 2;
+      const rawScore = Number(((right * 2) - (wrong * 0.66)).toFixed(2));
+      const percent = maxMarks > 0 ? Math.max(0, Math.round((rawScore / maxMarks) * 100)) : 0;
+
+      lastResult = {
+        testId: activeQuiz.testId,
+        title: activeQuiz.title,
+        date: new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }),
+        score: rawScore,
+        maxMarks,
+        percent,
+        right,
+        wrong,
+        skippedE,
+        items
+      };
+
+      appData.history.unshift({
+        title: lastResult.title,
+        date: lastResult.date,
+        score: lastResult.score,
+        maxMarks: lastResult.maxMarks,
+        percent: lastResult.percent,
+        right,
+        wrong,
+        skippedE
+      });
+      if (appData.history.length > 20) appData.history.pop();
+      saveState();
+
+      activeAnalysisTab = wrong > 0 ? "wrong" : "right";
+      renderResult();
+      switchView("result");
+    }
+
+    function renderResult() {
+      if (!lastResult) return;
+      document.getElementById("resTestTitle").textContent = lastResult.title;
+      document.getElementById("resScore").textContent = `${lastResult.score} / ${lastResult.maxMarks}`;
+      document.getElementById("resPercentBadge").textContent = `${lastResult.percent}%`;
+      document.getElementById("resRight").textContent = String(lastResult.right);
+      document.getElementById("resWrong").textContent = String(lastResult.wrong);
+      document.getElementById("resSkipped").textContent = String(lastResult.skippedE);
+
+      document.getElementById("tabWrongBtn").textContent = `Galat (${lastResult.wrong})`;
+      document.getElementById("tabRightBtn").textContent = `Sahi (${lastResult.right})`;
+      document.getElementById("tabSkipBtn").textContent = `Option E (${lastResult.skippedE})`;
+
+      document.getElementById("tabWrongBtn").classList.toggle("active", activeAnalysisTab === "wrong");
+      document.getElementById("tabRightBtn").classList.toggle("active", activeAnalysisTab === "right");
+      document.getElementById("tabSkipBtn").classList.toggle("active", activeAnalysisTab === "skipped");
+
+      const list = document.getElementById("analysisList");
+      list.innerHTML = "";
+      const filtered = lastResult.items.filter(item => item.status === activeAnalysisTab);
+      const letters = ["A", "B", "C", "D", "E"];
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="card"><p class="muted">Is section me koi question nahi hai.</p></div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const userText = item.userAns === undefined
+          ? "Blank (Chhoda gaya)"
+          : `${letters[item.userAns]}) ${item.q.options[item.userAns]}`;
+        const correctText = `${letters[item.q.correct]}) ${item.q.options[item.q.correct]}`;
+
+        const card = document.createElement("div");
+        card.className = `card review-card ${item.status}`;
+        card.innerHTML = `
+          <div class="row-between" style="margin-bottom:6px;">
+            <span class="badge">${item.q.subject}</span>
+            <span class="badge ${item.status === "right" ? "badge-green" : item.status === "skipped" ? "badge-amber" : "badge-red"}">
+              Q.${item.idx + 1} • ${item.status === "right" ? "+2" : item.status === "skipped" ? "0" : "−0.66"}
+            </span>
+          </div>
+          <p style="font-weight:700;margin-bottom:8px;">${item.q.text}</p>
+          <p class="muted">Aapka Uttar: <strong style="color:var(--text);">${userText}</strong></p>
+          <p class="muted">Sahi Uttar: <strong style="color:var(--success);">${correctText}</strong></p>
+          ${item.q.explanation ? `<div class="explain-box"><strong>Vyakhya:</strong> ${item.q.explanation}</div>` : ""}
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+      if (appData.history.length === 0) {
+        list.innerHTML = `<p class="muted">Abhi tak koi test attempt nahi kiya gaya hai.</p>`;
+        return;
+      }
+      appData.history.forEach(h => {
+        const row = document.createElement("div");
+        row.style.cssText = "padding:12px 0;border-bottom:1px solid var(--border);";
+        row.innerHTML = `
+          <div class="row-between">
+            <strong style="font-size:0.95rem;">${h.title}</strong>
+            <span class="badge badge-green">${h.score} / ${h.maxMarks} (${h.percent}%)</span>
+          </div>
+          <p class="muted" style="margin-top:4px;">${h.date} • Sahi: ${h.right} • Galat: ${h.wrong} • E: ${h.skippedE}</p>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    // Event Listeners
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      appData.dark = !appData.dark;
+      applyTheme();
+      saveState();
+    });
+
+    document.getElementById("navHomeBtn").addEventListener("click", () => switchView("home"));
+    document.getElementById("navCreateBtn").addEventListener("click", () => switchView("create"));
+    document.getElementById("navHistoryBtn").addEventListener("click", () => switchView("history"));
+
+    document.getElementById("openPaletteBtn").addEventListener("click", openPalette);
+    document.getElementById("closePaletteBtn").addEventListener("click", () => {
+      document.getElementById("paletteModal").classList.remove("open");
+    });
+
+    document.getElementById("clearOptBtn").addEventListener("click", () => {
+      delete activeQuiz.answers[activeQuiz.currentIdx];
+      renderQuestion();
+    });
+
+    document.getElementById("markReviewBtn").addEventListener("click", () => {
+      activeQuiz.marked[activeQuiz.currentIdx] = !activeQuiz.marked[activeQuiz.currentIdx];
+      renderQuestion();
+    });
+
+    document.getElementById("prevQBtn").addEventListener("click", () => {
+      if (activeQuiz.currentIdx > 0) {
+        activeQuiz.currentIdx--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("nextQBtn").addEventListener("click", () => {
+      if (activeQuiz.currentIdx < activeQuiz.questions.length - 1) {
+        activeQuiz.currentIdx++;
+        renderQuestion();
+      } else {
+        openSubmitConfirm();
+      }
+    });
+
+    document.getElementById("submitTestBtn").addEventListener("click", openSubmitConfirm);
+    document.getElementById("cancelSubmitBtn").addEventListener("click", () => {
+      document.getElementById("submitModal").classList.remove("open");
+    });
+    document.getElementById("confirmSubmitBtn").addEventListener("click", finishQuiz);
+
+    document.getElementById("tabWrongBtn").addEventListener("click", () => {
+      activeAnalysisTab = "wrong";
+      renderResult();
+    });
+    document.getElementById("tabRightBtn").addEventListener("click", () => {
+      activeAnalysisTab = "right";
+      renderResult();
+    });
+    document.getElementById("tabSkipBtn").addEventListener("click", () => {
+      activeAnalysisTab = "skipped";
+      renderResult();
+    });
+
+    document.getElementById("reattemptBtn").addEventListener("click", () => {
+      const qs = lastResult && lastResult.testId === "custom" ? appData.customQuestions : DEFAULT_QUESTIONS;
+      startQuiz({
+        id: lastResult ? lastResult.testId : "default",
+        title: lastResult ? lastResult.title : "Mock Test #1",
+        questions: qs,
+        minutes: Math.max(5, qs.length)
+      });
+    });
+
+    document.getElementById("resultHomeBtn").addEventListener("click", () => switchView("home"));
+
+    document.getElementById("addQuestionForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newQ = {
+        id: "cq_" + Date.now(),
+        subject: document.getElementById("qSubject").value.trim() || "Custom",
+        text: document.getElementById("qText").value.trim(),
+        options: [
+          document.getElementById("optA").value.trim(),
+          document.getElementById("optB").value.trim(),
+          document.getElementById("optC").value.trim(),
+          document.getElementById("optD").value.trim(),
+          "अनुत्तरित प्रश्न"
+        ],
+        correct: Number(document.getElementById("qCorrect").value),
+        explanation: document.getElementById("qExplain").value.trim()
+      };
+      appData.customQuestions.push(newQ);
+      saveState();
+      e.target.reset();
+      showToast("Question save ho gaya! Tests tab me dekhein.");
+    });
+
+    document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+      appData.history = [];
+      saveState();
+      renderHistory();
+      showToast("History clear ho gayi.");
+    });
+
+    loadState();
+    switchView("home");
+  </script>
+</body>
+</html>
